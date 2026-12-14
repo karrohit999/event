@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Client_Credential_INZ000200137.pdf</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load html2canvas & jsPDF for Direct PDF File Download -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+  <!-- Load Inter & JetBrains Mono Fonts (Matching Live Verification Website) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Ensure exact A4 page formatting and background colors when saving/printing as PDF -->
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+    @media print {
+      body {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-[#525659] text-slate-800 antialiased min-h-screen overflow-x-hidden flex flex-col selection:bg-slate-900 selection:text-white print:bg-white">
+
+  <!-- ===================================================================== -->
+  <!--        AUTHENTIC BROWSER PDF VIEWER TOOLBAR (HIDDEN IN PRINT)         -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#323639] text-slate-200 border-b border-black/40 shadow-md print:hidden">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 h-12 sm:h-13 flex items-center justify-between gap-2">
+
+      <!-- Left: PDF Document Icon & Filename -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-7 h-7 rounded bg-red-600/90 text-white flex items-center justify-center text-[10px] font-bold tracking-tight shrink-0 shadow-xs">
+          PDF
+        </div>
+        <span class="text-xs sm:text-sm font-medium text-slate-100 truncate">
+          Client_Credential_INZ000200137.pdf
+        </span>
+      </div>
+
+      <!-- Center: Page Counter & Working Zoom Controls -->
+      <div class="hidden md:flex items-center gap-3 text-xs text-slate-300">
+        <div class="flex items-center gap-1.5">
+          <span class="px-2 py-0.5 rounded bg-[#1f2224] text-slate-100 font-mono text-[11px] border border-white/10">1</span>
+          <span class="text-slate-400">/</span>
+          <span class="font-mono text-[11px]">1</span>
+        </div>
+
+        <span class="h-4 w-px bg-white/15"></span>
+
+        <div class="flex items-center gap-1">
+          <button
+            type="button"
+            onclick="adjustZoom(-10)"
+            title="Zoom Out"
+            aria-label="Zoom Out"
+            class="w-7 h-7 rounded hover:bg-white/10 active:bg-white/20 flex items-center justify-center transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" x2="19" y1="12" y2="12" />
+            </svg>
+          </button>
+          <span id="zoomLabel" class="px-2 py-0.5 rounded bg-[#1f2224] text-slate-100 font-mono text-[11px] min-w-[48px] text-center border border-white/10">100%</span>
+          <button
+            type="button"
+            onclick="adjustZoom(10)"
+            title="Zoom In"
+            aria-label="Zoom In"
+            class="w-7 h-7 rounded hover:bg-white/10 active:bg-white/20 flex items-center justify-center transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" x2="12" y1="5" y2="19" />
+              <line x1="5" x2="19" y1="12" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Print / Save PDF Action -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          type="button"
+          id="savePdfBtn"
+          onclick="downloadPDF()"
+          title="Download PDF"
+          class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-md bg-white/10 hover:bg-white/20 active:bg-white/25 disabled:opacity-60 disabled:cursor-wait text-slate-100 text-xs font-medium transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" x2="12" y1="15" y2="3" />
+          </svg>
+          <span id="savePdfLabel">Save PDF</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="window.print()"
+          title="Print Document"
+          aria-label="Print Document"
+          class="w-8 h-8 rounded-md hover:bg-white/10 active:bg-white/20 flex items-center justify-center text-slate-200 transition-colors"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 6 2 18 2 18 9" />
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2" />
+            <rect width="12" height="8" x="6" y="14" />
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!--                  PDF VIEWPORT CANVAS & A4 PAPER SHEET                 -->
+  <!-- ===================================================================== -->
+  <main class="flex-grow w-full py-5 sm:py-10 px-2.5 sm:px-6 flex justify-center items-start print:p-0 print:block">
+
+    <!-- Zoomable Wrapper -->
+    <div id="pdfSheetWrapper" class="w-full max-w-[794px] origin-top transition-transform duration-200 print:max-w-none print:transform-none">
+
+      <!-- Crisp White A4 Document Page -->
+      <article id="pdfSheet" class="w-full bg-white rounded-sm shadow-[0_12px_36px_rgba(0,0,0,0.45)] border border-slate-300/60 overflow-hidden flex flex-col justify-between min-h-[auto] sm:min-h-[1040px] print:min-h-screen print:shadow-none print:border-0 print:rounded-none">
+
+        <!-- Top Institutional Gradient Strip (Matches Live Portal) -->
+        <div class="h-1.5 w-full bg-gradient-to-r from-slate-900 via-blue-800 to-emerald-600"></div>
+
+        <!-- Document Content Container -->
+        <div class="p-5 sm:p-10 md:p-12 flex-grow flex flex-col justify-between gap-8 sm:gap-10">
+
+          <!-- 1. PDF Document Header -->
+          <div class="space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-slate-200">
+              <div class="flex items-center gap-2.5">
+                <!-- Shield Emblem Matching Main Portal -->
+                <div class="w-9 h-9 rounded-lg bg-slate-900 text-emerald-400 flex items-center justify-center shrink-0">
+                  <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="m9 12 2 2 4-4" />
+                  </svg>
+                </div>
+                <div>
+                  <p class="text-xs sm:text-sm font-bold tracking-wider uppercase text-slate-900">Client Account Credential</p>
+                  <p class="text-[11px] text-slate-500">Official Digital Verification Document</p>
+                </div>
+              </div>
+
+              <!-- Document Reference & Verified Status -->
+              <div class="flex flex-col items-start sm:items-end gap-1">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-[11px] font-semibold">
+                  <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                  Verified Record
+                </span>
+                <p class="text-[10px] font-mono text-slate-400">
+                  DOC REF: <span class="text-slate-600 font-semibold">CRED-INZ000200137</span>
+                </p>
+              </div>
+            </div>
+
+            <!-- Formal PDF Document Title Block -->
+            <div class="text-center space-y-1.5 pt-1">
+              <p class="text-[10px] sm:text-[11px] font-semibold uppercase tracking-[0.2em] text-blue-800">
+                Authorized Account Identification
+              </p>
+              <h1 class="text-xl sm:text-2xl font-bold text-slate-900 tracking-tight">
+                Client Credential Card
+              </h1>
+              <p class="text-xs sm:text-sm text-slate-500 max-w-lg mx-auto leading-relaxed">
+                This document contains the authenticated client identification card. Scan the embedded QR code using any mobile camera to access the live verification portal.
+              </p>
+            </div>
+          </div>
+
+          <!-- ============================================================= -->
+          <!--      2. PREMIUM DEBIT / CREDIT CARD STYLE CREDENTIAL          -->
+          <!-- ============================================================= -->
+          <div class="w-full flex flex-col items-center justify-center py-2">
+
+            <!-- Subtle Dashed Presentation Frame (Classic Official PDF Card Look) -->
+            <div class="w-full max-w-[540px] p-3 sm:p-5 rounded-2xl border border-dashed border-slate-300 bg-slate-50/70">
+
+              <!-- THE DEBIT / CREDIT CARD -->
+              <section
+                aria-label="Client Credentials Card"
+                class="relative w-full sm:aspect-[1.586/1] rounded-2xl overflow-hidden bg-gradient-to-br from-[#0b1324] via-[#10203e] to-[#08101e] text-white shadow-[0_18px_38px_rgba(15,23,42,0.38)] border border-slate-700/80 flex flex-col justify-between p-4 sm:p-6"
+              >
+                <!-- Subtle Decorative Metallic Security Curves (Inline SVG) -->
+                <svg
+                  class="pointer-events-none absolute inset-0 w-full h-full opacity-[0.12]"
+                  viewBox="0 0 600 380"
+                  preserveAspectRatio="none"
+                  aria-hidden="true"
+                >
+                  <defs>
+                    <linearGradient id="cardWave" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#34d399" />
+                      <stop offset="50%" stop-color="#3b82f6" />
+                      <stop offset="100%" stop-color="#94a3b8" />
+                    </linearGradient>
+                  </defs>
+                  <circle cx="520" cy="40" r="220" fill="none" stroke="url(#cardWave)" stroke-width="1.2" />
+                  <circle cx="520" cy="40" r="180" fill="none" stroke="url(#cardWave)" stroke-width="1" />
+                  <circle cx="520" cy="40" r="140" fill="none" stroke="url(#cardWave)" stroke-width="0.8" />
+                  <path d="M-40 310 Q 180 220 360 320 T 640 270" fill="none" stroke="url(#cardWave)" stroke-width="1.5" />
+                  <path d="M-40 340 Q 200 250 380 350 T 640 300" fill="none" stroke="url(#cardWave)" stroke-width="1" />
+                </svg>
+
+                <!-- Soft Ambient Corner Glow -->
+                <div class="pointer-events-none absolute -top-20 -right-20 w-56 h-56 rounded-full bg-emerald-500/15 blur-3xl"></div>
+                <div class="pointer-events-none absolute -bottom-24 -left-16 w-56 h-56 rounded-full bg-blue-600/20 blur-3xl"></div>
+
+                <!-- Top Micro Accent Line Inside Card -->
+                <div class="pointer-events-none absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-slate-600 via-blue-500 to-emerald-400"></div>
+
+                <!-- CARD ROW 1: FIRST - CLIENT CREDENTIALS (Clean Header, No Subtitle or Right Logo) -->
+                <div class="relative z-10 flex items-center pb-3.5 border-b border-white/10">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <!-- Matching Shield Icon -->
+                    <div class="w-8 h-8 rounded-lg bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-400 shrink-0">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="m9 12 2 2 4-4" />
+                      </svg>
+                    </div>
+                    <p class="text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-white truncate">
+                      Client Credentials
+                    </p>
+                  </div>
+                </div>
+
+                <!-- CARD ROW 2: MAIN BODY (PASSPORT PHOTO s1.jpg + ACCOUNT HOLDER + ID + QR j.png) -->
+                <div class="relative z-10 flex-1 pt-5 sm:pt-4 pb-1 flex flex-col sm:flex-row items-center justify-between gap-5 sm:gap-4">
+
+                  <!-- Left & Center: Passport Photo + Account Holder + ID -->
+                  <div class="flex items-center gap-3.5 sm:gap-4 w-full sm:flex-1 min-w-0">
+
+                    <!-- Passport Image (s1.jpg) -->
+                    <div class="shrink-0 flex flex-col items-center">
+                      <div class="w-[82px] sm:w-[90px] aspect-[7/9] rounded-xl overflow-hidden border-2 border-white/30 bg-slate-800 shadow-lg ring-1 ring-black/30">
+                        <!--
+                          PASSPORT PHOTO SLOT:
+                          Place "s1.jpg" in the exact same folder as this HTML file.
+                        -->
+                        <img
+                          id="passportPhoto"
+                          src="s1.jpg"
+                          onerror="this.onerror=null;this.src='https://placehold.co/280x360/1e293b/cbd5e1?text=s1.jpg';"
+                          alt="Shreya Chakraborty Passport Photo"
+                          class="w-full h-full object-cover object-top"
+                        />
+                      </div>
+                      <span class="mt-1.5 text-[8px] font-semibold uppercase tracking-[0.14em] text-slate-400">
+                        KYC Photo
+                      </span>
+                    </div>
+
+                    <!-- Account Holder, Name & ID -->
+                    <div class="flex-1 min-w-0 space-y-3">
+                      <div>
+                        <p class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-[0.16em] text-slate-400">
+                          Account Holder:
+                        </p>
+                        <h2 class="mt-0.5 text-lg sm:text-[20px] font-bold text-white tracking-tight leading-snug break-words">
+                          Shreya Chakraborty
+                        </h2>
+                      </div>
+
+                      <!-- Card-Number Styled ID -->
+                      <div>
+                        <div class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-white/10 border border-white/15 backdrop-blur-xs max-w-full">
+                          <span class="text-[9px] sm:text-[10px] font-semibold uppercase tracking-wider text-emerald-300 shrink-0">ID:</span>
+                          <span class="font-mono text-xs sm:text-[13px] font-bold tracking-[0.1em] text-white break-all">
+                            INZ000200137
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Scannable QR Code Image (j.png) -->
+                  <div class="shrink-0 flex flex-col items-center">
+                    <div class="relative p-2 rounded-xl bg-white shadow-lg ring-1 ring-white/30">
+                      <!-- Subtle Scanner Viewfinder Corner Accents -->
+                      <span class="pointer-events-none absolute top-1 left-1 w-2 h-2 border-t-2 border-l-2 border-emerald-600 rounded-tl-[2px]"></span>
+                      <span class="pointer-events-none absolute top-1 right-1 w-2 h-2 border-t-2 border-r-2 border-emerald-600 rounded-tr-[2px]"></span>
+                      <span class="pointer-events-none absolute bottom-1 left-1 w-2 h-2 border-b-2 border-l-2 border-emerald-600 rounded-bl-[2px]"></span>
+                      <span class="pointer-events-none absolute bottom-1 right-1 w-2 h-2 border-b-2 border-r-2 border-emerald-600 rounded-br-[2px]"></span>
+
+                      <!--
+                        QR SCANNER IMAGE SLOT:
+                        Place "j.png" in the exact same folder as this HTML file.
+                      -->
+                      <img
+                        id="cardQrImage"
+                        src="j.png"
+                        onerror="this.onerror=null;this.src='https://placehold.co/240x240/ffffff/0f172a?text=j.png';"
+                        alt="QR Code linking to Shreya Chakraborty verification portal"
+                        class="block w-[100px] h-[100px] sm:w-[108px] sm:h-[108px] object-contain rounded-[2px]"
+                      />
+                    </div>
+                    <span class="mt-1.5 text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.16em] text-emerald-300">
+                      Scan to Verify
+                    </span>
+                  </div>
+
+                </div>
+              </section>
+
+            </div>
+          </div>
+
+          <!-- ============================================================= -->
+          <!--         3. DOCUMENT VERIFICATION SUMMARY & PDF FOOTER         -->
+          <!-- ============================================================= -->
+          <div class="space-y-5">
+            <!-- Minimalist Reference Table Matching Main Website Aesthetic -->
+            <div class="rounded-xl border border-slate-200 divide-y divide-slate-100 text-xs bg-slate-50/50">
+              <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-slate-500 font-medium">Cardholder Name</span>
+                <span class="font-semibold text-slate-900">Shreya Chakraborty</span>
+              </div>
+              <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-slate-500 font-medium">Identification Number</span>
+                <span class="font-mono font-semibold text-slate-900">INZ000200137</span>
+              </div>
+              <div class="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1">
+                <span class="text-slate-500 font-medium">Verification Endpoint</span>
+                <a
+                  href="https://inz000200137-details.client-records.workers.dev"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="font-mono text-[11px] text-blue-700 hover:text-blue-900 underline underline-offset-2 break-all"
+                >
+                  inz000200137-details.client-records.workers.dev
+                </a>
+              </div>
+            </div>
+
+            <!-- Official PDF Page Footer -->
+            <footer class="pt-4 border-t border-slate-200 flex items-center justify-center sm:justify-end text-[10px] sm:text-[11px] text-slate-400">
+              <div class="flex items-center font-mono shrink-0">
+                <span class="text-slate-500 font-semibold">Page 1 of 1</span>
+              </div>
+            </footer>
+          </div>
+
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <!-- Subtle Toast Notification (No alert() used) -->
+  <div
+    id="toast"
+    class="print:hidden fixed bottom-5 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs font-medium px-4 py-2 rounded-full shadow-lg opacity-0 pointer-events-none transition-opacity duration-200 z-50"
+  >
+    Ready
+  </div>
+
+  <!-- ===================================================================== -->
+  <!--             DATE STAMP & PDF VIEWER ZOOM SCRIPT                       -->
+  <!-- ===================================================================== -->
+  <script>
+    let currentZoom = 100;
+    let toastTimer = null;
+
+    /**
+     * Captures the A4 credential sheet and triggers a direct PDF file download.
+     * Falls back to browser print-to-PDF if local file:// security blocks canvas export.
+     */
+    async function downloadPDF() {
+      const sheet = document.getElementById('pdfSheet');
+      const wrapper = document.getElementById('pdfSheetWrapper');
+      const btn = document.getElementById('savePdfBtn');
+      const label = document.getElementById('savePdfLabel');
+
+      if (!sheet) return;
+
+      // Verify libraries loaded properly
+      if (typeof html2canvas === 'undefined' || !window.jspdf || !window.jspdf.jsPDF) {
+        showToast('Opening print dialog to save PDF...');
+        window.print();
+        return;
+      }
+
+      const prevTransform = wrapper ? wrapper.style.transform : '';
+      const prevShadow = sheet.style.boxShadow;
+      const prevBorder = sheet.style.border;
+
+      try {
+        if (btn) btn.disabled = true;
+        if (label) label.textContent = 'Saving...';
+        showToast('Generating PDF...');
+
+        // Temporarily reset viewer zoom & drop shadow for a clean flat A4 export
+        if (wrapper) wrapper.style.transform = 'none';
+        sheet.style.boxShadow = 'none';
+        sheet.style.border = 'none';
+
+        // Allow browser one frame to apply the unscaled layout before capture
+        await new Promise((resolve) => requestAnimationFrame(resolve));
+
+        const canvas = await html2canvas(sheet, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          logging: false,
+        });
+
+        // PNG keeps QR code edges razor-sharp without JPEG compression artifacts
+        const imgData = canvas.toDataURL('image/png');
+        const { jsPDF } = window.jspdf;
+        const pdf = new jsPDF({
+          orientation: 'portrait',
+          unit: 'mm',
+          format: 'a4',
+          compress: true,
+        });
+
+        const pageWidth = pdf.internal.pageSize.getWidth();
+        const pageHeight = pdf.internal.pageSize.getHeight();
+
+        // Scale proportionally so the entire document fits cleanly onto 1 A4 page
+        let renderWidth = pageWidth;
+        let renderHeight = (canvas.height * pageWidth) / canvas.width;
+        let offsetX = 0;
+
+        if (renderHeight > pageHeight) {
+          renderHeight = pageHeight;
+          renderWidth = (canvas.width * pageHeight) / canvas.height;
+          offsetX = (pageWidth - renderWidth) / 2;
+        }
+
+        pdf.addImage(imgData, 'PNG', offsetX, 0, renderWidth, renderHeight, undefined, 'FAST');
+        pdf.save('Client_Credential_INZ000200137.pdf');
+        showToast('PDF downloaded successfully');
+      } catch (err) {
+        console.error('Direct PDF download error:', err);
+        showToast('Local file security blocked export — use Save as PDF in Print');
+        setTimeout(() => window.print(), 450);
+      } finally {
+        // Restore viewer zoom and visual styling
+        if (wrapper) wrapper.style.transform = prevTransform;
+        sheet.style.boxShadow = prevShadow;
+        sheet.style.border = prevBorder;
+        if (btn) btn.disabled = false;
+        if (label) label.textContent = 'Save PDF';
+      }
+    }
+
+    /**
+     * Displays a brief non-blocking toast notification.
+     * @param {string} message - Message to display.
+     */
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
